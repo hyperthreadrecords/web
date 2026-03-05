@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+
+
+  <!-- Kein MIME-Type-Sniffing -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <!-- Kein Referrer bei ausgehenden Links (verhindert Datenweitergabe) -->
+  <meta name="referrer" content="no-referrer" />
+  <!-- Kein Caching im Browser -->
+  <meta http-equiv="Cache-Control" content="no-store" />
+
+  <!-- Viewport mit safe-area für Geräte mit Notch / Dynamic Island -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+
+  <title>HYPERTHREAD RECORDS</title>
+
+  <style>
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      /* Verhindert automatisches Vergrößern von Text auf iOS */
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;   /* dynamic viewport height – korrekt auf Mobile */
+      overflow: hidden;
+      font-family: 'Arial', serif;
+    }
+
+    /* ── Vollbild-Hintergrundbild ───────────────────────────────
+       Kein <img>-Tag → kein ungewollter Referrer-Leak.
+       background-attachment:fixed funktioniert auf iOS Safari
+       nicht zuverlässig – daher position:fixed am Element.      */
+    .bg {
+      position: fixed;
+      inset: 0;
+      /* ANPASSEN: Ersetze die URL mit deinem eigenen Bild, z. B.:
+         background-image: url('hintergrund.jpg');               */
+      background-image: url('img/htbg.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;   /* kein Klick-Ziel */
+    }
+
+
+
+    /* ── Header ─────────────────────────────────────────────────
+       env(safe-area-inset-*) schützt vor Notch / runden Ecken.  */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      /* Safe-Area-bewusstes Padding */
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: 16px;
+      padding-left: max(32px, env(safe-area-inset-left));
+      padding-right: max(32px, env(safe-area-inset-right));
+
+    }
+
+
+
+
+
+
+    /* Fokus-Ring für Tastaturnavigation */
+    .logo a:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* ── Social-Media-Links (oben rechts) ──────────────────── */
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 44px;   
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 44px;
+      height: 44px;
+
+
+      text-decoration: none;
+      transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+  
+      -webkit-backdrop-filter: blur(4px);
+
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    .social-links a:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 3px;
+    }
+
+    @media (hover: none) {
+      .social-links a:hover {
+        transform: none;
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+    }
+
+    .social-links a img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    main.content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      text-align: center;
+      padding: 0 clamp(16px, 5vw, 80px);
+    }
+
+    .content-logo {
+      width: clamp(120px, 30vw, 280px);
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 2rem;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    main.content h1 {
+      font-size: clamp(1.9rem, 6vw, 5rem);
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    main.content p {
+      margin-top: 1rem;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 0.06em;
+      font-style: italic;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        gap: 8px;
+      }
+      .logo img {
+        height: 36px;
+        max-width: 110px;
+      }
+      .social-links { gap: 8px; }
+      .social-links a { width: 40px; height: 40px; }
+      .social-links a img { width: 18px; height: 18px; }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+      .logo img { height: 28px; }
+      header { padding-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg" role="presentation" aria-hidden="true"></div>
+
+  <header>
+
+ 
+
+
+    <nav class="social-links" aria-label="Social-Media-Profile">
+
+      <a href="https://www.instagram.com/hyperthread_records/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram (öffnet in neuem Tab)">
+        <img src="img/icn-insta.gif"
+             alt="" aria-hidden="true"
+             width="22" height="22" decoding="async" />
+      </a>
+
+      <a href="https://www.tiktok.com/@hyperthreadrecords"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="TikTok (öffnet in neuem Tab)">
+        <img src="img/icn-tiktok.gif"
+             alt="" aria-hidden="true"
+             width="22" height="22" decoding="async" />
+      </a>
+
+      <a href="https://www.youtube.com/@hyperthreadrecords"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="YouTube (öffnet in neuem Tab)">
+        <img src="img/icn-yt.gif"
+             alt="" aria-hidden="true"
+             width="22" height="22" decoding="async" />
+      </a>
+
+      <a href="https://x.com/hyperthreadrec"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="X, ehemals Twitter (öffnet in neuem Tab)">
+        <img src="img/icn-x.gif"
+             alt="" aria-hidden="true"
+             width="22" height="22" decoding="async" />
+      </a>
+
+    </nav>
+  </header>
+ 
+  <main class="content">
+ 
+    <img
+      class="content-logo"
+      src="img/htlogo.gif"
+      alt="Logo"
+      width="auto"
+      height="auto"
+      decoding="async"
+    />
+
+  </main>
+ 
+  <script>
+    (function () {
+      'use strict';
+      var img      = document.getElementById('logo-img');
+      var fallback = document.getElementById('logo-fallback');
+      if (!img || !fallback) { return; }
+      img.addEventListener('error', function handleLogoError() {
+        img.style.display      = 'none';
+        fallback.style.display = 'inline';
+        fallback.removeAttribute('aria-hidden');
+        img.removeEventListener('error', handleLogoError);
+      });
+    }());
+  </script>
+
+</body>
+</html>
